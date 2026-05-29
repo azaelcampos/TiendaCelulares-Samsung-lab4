@@ -25,7 +25,8 @@
                     <td th:text="${cat.nombre}"></td>
                     <td th:text="${cat.descripcion}"></td>
                     <td>
-                        <span class="badge bg-success">Activa</span>
+                        <a th:href="@{/categorias/edit/{id}(id=${cat.id})}" class="btn btn-warning btn-sm me-1">Editar</a>
+                        <a th:href="@{/categorias/delete/{id}(id=${cat.id})}" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de eliminar esta categoría? Nota: No elimines categorías que ya estén asignadas a un teléfono.');">Eliminar</a>
                     </td>
                 </tr>
             </tbody>

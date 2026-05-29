@@ -10,6 +10,9 @@
         <h2>Agregar Nueva Categoría</h2>
         
         <form th:action="@{/categorias/save}" th:object="${categoria}" method="post" class="mt-4">
+        
+            <input type="hidden" th:field="*{id}">
+            
             <div class="mb-3">
                 <label for="nombre" class="form-label">Nombre de la Categoría:</label>
                 <input type="text" class="form-control" id="nombre" th:field="*{nombre}" placeholder="Ej. Serie S" required>
