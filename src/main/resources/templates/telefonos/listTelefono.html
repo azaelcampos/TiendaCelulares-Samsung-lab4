@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario de Teléfonos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Inventario de Teléfonos Samsung</h2>
+        <div class="mb-3">
+            <a th:href="@{/telefonos/create}" class="btn btn-primary">Agregar Teléfono</a>
+            <a th:href="@{/categorias/index}" class="btn btn-outline-secondary">Ver Categorías</a>
+        </div>
+        
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Imagen</th>
+                    <th>Modelo</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="tel : ${telefonos}">
+                    <td th:text="${tel.id}"></td>
+                    <td>
+                        <img th:src="${tel.imagen}" alt="Foto Celular" class="img-thumbnail" style="max-width: 80px; height: auto;">
+                    </td>
+                    <td th:text="${tel.modelo}" class="fw-bold"></td>
+                    <td th:text="${tel.categoria != null ? tel.categoria.nombre : 'Sin Categoría'}"></td>
+                    <td th:text="${'$' + tel.precio}"></td>
+                    <td th:text="${tel.descripcion}"></td>
+                    <td>
+                        <a th:href="@{/telefonos/edit/{id}(id=${tel.id})}" class="btn btn-warning btn-sm me-1">Editar</a>
+                        <a th:href="@{/telefonos/delete/{id}(id=${tel.id})}" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de eliminar este modelo?');">Eliminar</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(telefonos)}">
+                    <td colspan="7" class="text-center text-muted">No hay teléfonos registrados en el inventario.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
